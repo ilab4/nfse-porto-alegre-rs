@@ -1,6 +1,6 @@
 # NFSe Porto Alegre - RS (Padrão Nacional ADN)
 
-Integração completa para **emitir, consultar e cancelar NFS-e no município do Porto Alegre -- RS**, utilizando o novo **Padrão Nacional (ADN)** via API REST com mTLS.
+Integração completa para **emitir, consultar e cancelar NFS-e no município de Porto Alegre -- RS**, utilizando o novo **Padrão Nacional (ADN)** via API REST com mTLS.
 
 ------------------------------------------------------------------------
 
@@ -48,7 +48,7 @@ Este projeto implementa o fluxo completo exigido pelo Portal Nacional:
 
 ## ⚠️ Aviso Importante
 
-Desde **Novembro de 2025**, o Porto Alegre utiliza o Emissor Nacional. Diferente do padrão ABRASF (SOAP), o padrão nacional utiliza **API REST** onde o XML é enviado compactado dentro de um campo JSON (`dpsXmlGZipB64`).
+Desde **Novembro de 2025**, Porto Alegre utiliza o Emissor Nacional. Diferente do padrão ABRASF (SOAP), o padrão nacional utiliza **API REST** onde o XML é enviado compactado dentro de um campo JSON (`dpsXmlGZipB64`).
 
 Sempre valide:
 -   **Código de Tributação Nacional:** Deve seguir a lista da LC 116 nacional (6 dígitos).
