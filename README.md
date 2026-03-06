@@ -1,15 +1,14 @@
-# NFSe Rio de Janeiro - RJ (Padrão Nacional ADN)
+# NFSe Porto Alegre - RS (Padrão Nacional ADN)
 
-Integração completa para **emitir, consultar e cancelar NFS-e no município do Rio de Janeiro -- RJ**, utilizando o novo **Padrão Nacional (ADN)** via API REST com mTLS.
+Integração completa para **emitir, consultar e cancelar NFS-e no município do Porto Alegre -- RS**, utilizando o novo **Padrão Nacional (ADN)** via API REST com mTLS.
 
 ------------------------------------------------------------------------
 
 ## 📌 Sobre a Prefeitura e a Migração
 
--   **Município:** Rio de Janeiro -- RJ
--   **Código IBGE:** 3304557
+-   **Município:** Porto Alegre -- RS
+-   **Código IBGE:** 4314902
 -   **Provedor:** Emissor Nacional (ADN - Ambiente de Dados Nacional)
--   **Status:** A "Nota Carioca" foi descontinuada para a maioria dos serviços, sendo substituída pelo padrão nacional.
 -   **API Produção:** `https://sefin.nfse.gov.br/SefinNacional`
 -   **API Homologação:** `https://sefin.producaorestrita.nfse.gov.br/SefinNacional`
 
@@ -17,7 +16,7 @@ Integração completa para **emitir, consultar e cancelar NFS-e no município do
 
 ## 🎯 Para quem é este projeto?
 
--   Desenvolvedores que precisam adaptar sistemas do Rio de Janeiro para o novo padrão nacional.
+-   Desenvolvedores que precisam adaptar sistemas de Porto Alegre para o novo padrão nacional.
 -   Sistemas SaaS que buscam integração direta com a API REST do Serpro/Receita Federal.
 -   Empresas que precisam emitir notas via API enviando DPS (Declaração de Prestação de Serviços).
 
@@ -49,7 +48,7 @@ Este projeto implementa o fluxo completo exigido pelo Portal Nacional:
 
 ## ⚠️ Aviso Importante
 
-Desde **Janeiro de 2026**, o Rio de Janeiro utiliza o Emissor Nacional. Diferente do padrão ABRASF (SOAP), o padrão nacional utiliza **API REST** onde o XML é enviado compactado dentro de um campo JSON (`dpsXmlGZipB64`).
+Desde **Novembro de 2025**, o Porto Alegre utiliza o Emissor Nacional. Diferente do padrão ABRASF (SOAP), o padrão nacional utiliza **API REST** onde o XML é enviado compactado dentro de um campo JSON (`dpsXmlGZipB64`).
 
 Sempre valide:
 -   **Código de Tributação Nacional:** Deve seguir a lista da LC 116 nacional (6 dígitos).
@@ -68,7 +67,7 @@ Brasil.
 
 ## 🤝 Contribuição
 
-Se este projeto ajudou na sua migração para o padrão nacional do RJ:
+Se este projeto ajudou na sua migração para o padrão nacional do RS:
 
 ⭐ Deixe uma estrela  
 🔁 Partilhe para ajudar outros desenvolvedores  

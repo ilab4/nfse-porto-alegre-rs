@@ -3,7 +3,7 @@ date_default_timezone_set('America/Sao_Paulo');
 /**
  * ====
  * ILAB4.ME
- * NFSe - Padrão Nacional (NFS-e Nacional) - Rio de Janeiro/RJ
+ * NFSe - Padrão Nacional (NFS-e Nacional) - Porto Alegre/RS
  * Gerar (DPS), Consultar por Chave e Cancelar (Evento)
  * ====
  * 
@@ -13,16 +13,9 @@ date_default_timezone_set('America/Sao_Paulo');
  * 3. Preencha as configurações abaixo
  * 4. Acesse http://localhost/nfse_rj.php
  * 
- * IMPORTANTE:
- * Desde janeiro/2026, o Rio de Janeiro migrou para o Emissor Nacional (NFS-e Nacional).
- * A Nota Carioca foi descontinuada. A emissão agora é via API REST com mTLS,
- * enviando DPS (Declaração de Prestação de Serviços) em XML assinado, 
- * compactado (GZip) e codificado (Base64), encapsulado em JSON.
- * 
  * Referências:
  * - Portal NFS-e Nacional: https://www.gov.br/nfse/pt-br
  * - APIs: https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/apis-prod-restrita-e-producao
- * - Guia migração RJ: https://nfsenacional.prefeitura.rio/
  * 
  * REQUISITOS: PHP 7.4+, extensões openssl, curl e zlib habilitadas
  * ====
@@ -45,9 +38,9 @@ $config = [
     'prestador_complemento'   => '',
     'prestador_bairro'        => 'Bairro',
     'prestador_cep'           => 'CEP',
-    'prestador_uf'            => 'RJ',
-    'prestador_municipio'     => 'RIO DE JANEIRO',
-    'codigo_municipio_ibge'   => '3304557',
+    'prestador_uf'            => 'RS',
+    'prestador_municipio'     => 'PORTO ALEGRE',
+    'codigo_municipio_ibge'   => '4314902',
     'codigo_pais'           => '1058',
     'dps_serie'             => '1',
     'dps_numero'            => '1',
@@ -56,9 +49,9 @@ $config = [
     'valor_servicos'        => '1.00',
     'codigo_trib_nacional'  => '010201', // Código Tributação Nacional (ii.ss.dd sem pontos)
     'codigo_trib_municipal' => '001',    // Complemento municipal (xxx)
-    'codigo_nbs'            => '115022000',       // NBS (opcional)
+    'codigo_nbs'            => '114051200',       // NBS (opcional)
     'discriminacao'         => 'Servico de teste - desenvolvimento de software',
-    'codigo_municipio_ibge' => '3304557', // Rio de Janeiro
+    'codigo_municipio_ibge' => '4314902', // Porto Alegre
     'codigo_pais'           => '1058',    // Brasil
     // Tributação
     'iss_retido'            => false,
@@ -78,11 +71,11 @@ $config = [
     'tomador_endereco'      => 'Rua Exemplo',
     'tomador_numero'        => '100',
     'tomador_complemento'   => '',
-    'tomador_bairro'        => 'Centro',
-    'tomador_cep'           => '21930440',
-    'tomador_uf'            => 'RJ',
-    'tomador_municipio'     => 'RIO DE JANEIRO',
-    'tomador_cod_mun'       => '3304557',
+    'tomador_bairro'        => 'Tristeza',
+    'tomador_cep'           => '91910001',
+    'tomador_uf'            => 'RS',
+    'tomador_municipio'     => 'PORTO ALEGRE',
+    'tomador_cod_mun'       => '4314902',
     'tomador_cod_pais'      => '1058',
     // Consulta
     'consultar_chave_acesso' => '',
@@ -240,7 +233,7 @@ function montarXmlDps($config)
         ? date('Y-m-d', strtotime($config['competencia']))
         : date('Y-m-d');
 
-    $dataEmissao = date('Y-m-d\TH:i:sP');
+    $dataEmissao = date('Y-m-d\TH:i:sP', strtotime('-5 minutes'));
     $cnpjLimpo = preg_replace('/\D/', '', $config['prestador_cnpj']);
     $tpInsc = (strlen($cnpjLimpo) == 14) ? '2' : '1';
 
@@ -837,7 +830,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>NFSe Nacional - Rio de Janeiro/RJ</title>
+    <title>NFSe Nacional - Porto Alegre/RS</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f0f2f5; padding: 20px; }
@@ -900,9 +893,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
 <div class="container">
-    <h1>🧾 NFSe Nacional - Rio de Janeiro/RJ</h1>
+    <h1>🧾 NFSe Nacional - Porto Alegre/RS</h1>
     <p class="subtitle">
-        Padrão Nacional NFSe (ADN) - IBGE: 3304557 |
+        Padrão Nacional NFSe (ADN) - IBGE: 4314902 |
         <span class="env-badge <?=$config['ambiente'] === 'producao' ? 'env-prod' : 'env-hom' ?>">
             <?=strtoupper($config['ambiente']) ?>
         </span>
@@ -1148,7 +1141,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <strong>Homologação:</strong> <code>https://sefin.producaorestrita.nfse.gov.br/SefinNacional</code><br>
             <strong>Namespace Request:</strong> <code>http://nfse.abrasf.org.br</code><br>
             <strong>Namespace Dados:</strong> <code>http://www.abrasf.org.br/nfse.xsd</code><br>
-            <strong>Versão:</strong> 2.02 | <strong>IBGE:</strong>3304557<br><br>
+            <strong>Versão:</strong> 2.02 | <strong>IBGE:</strong>4314902<br><br>
             <strong>Formato SOAP correto (WebISS .asmx):</strong><br>
         </div>
     </div>
